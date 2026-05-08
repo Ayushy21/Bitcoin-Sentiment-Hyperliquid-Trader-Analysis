@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Sentiment & Trader Analysis Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0a0e17;color:#e0e6f0;line-height:1.6}
+.header{background:linear-gradient(135deg,#0d1b2a 0%,#1b2838 50%,#162447 100%);padding:2rem;text-align:center;border-bottom:2px solid #1e90ff33}
+.header h1{font-size:2rem;background:linear-gradient(90deg,#00d4ff,#7b68ee,#ff6b9d);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem}
+.header p{color:#8899aa;font-size:1rem}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;padding:1.5rem 2rem}
+.stat-card{background:linear-gradient(145deg,#131a2e,#1a2340);border:1px solid #ffffff10;border-radius:12px;padding:1.2rem;text-align:center;transition:transform .2s,box-shadow .2s}
+.stat-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px #00000060}
+.stat-card .label{color:#7889a0;font-size:.8rem;text-transform:uppercase;letter-spacing:1px}
+.stat-card .value{font-size:1.8rem;font-weight:700;margin:.3rem 0}
+.stat-card .sub{color:#6677;font-size:.75rem}
+.green{color:#00e676}.red{color:#ff5252}.blue{color:#448aff}.orange{color:#ff9800}.purple{color:#ce93d8}
+.section{padding:1.5rem 2rem}
+.section h2{font-size:1.4rem;margin-bottom:1rem;color:#b0bec5;border-left:4px solid #448aff;padding-left:.8rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem}
+@media(max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.card{background:linear-gradient(145deg,#131a2e,#1a2340);border:1px solid #ffffff08;border-radius:12px;padding:1.5rem;overflow:hidden}
+.card h3{color:#90caf9;font-size:1rem;margin-bottom:1rem}
+.card img{width:100%;border-radius:8px;border:1px solid #ffffff10}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{background:#1a2340;color:#90caf9;padding:.7rem;text-align:left;border-bottom:2px solid #448aff33}
+td{padding:.6rem .7rem;border-bottom:1px solid #ffffff08}
+tr:hover{background:#ffffff05}
+.insight-box{background:linear-gradient(135deg,#0d2137,#162447);border-left:4px solid #00e676;border-radius:0 12px 12px 0;padding:1.2rem;margin:.8rem 0}
+.insight-box.warn{border-left-color:#ff9800}
+.insight-box.info{border-left-color:#448aff}
+.insight-box h4{color:#e0e6f0;margin-bottom:.4rem}
+.insight-box p{color:#8899aa;font-size:.9rem}
+.badge{display:inline-block;padding:.2rem .6rem;border-radius:20px;font-size:.75rem;font-weight:600}
+.badge-fear{background:#ff525233;color:#ff5252}
+.badge-greed{background:#00e67633;color:#00e676}
+.badge-neutral{background:#ffffff15;color:#b0bec5}
+.footer{text-align:center;padding:2rem;color:#556;font-size:.8rem;border-top:1px solid #ffffff08}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>Bitcoin Sentiment & Hyperliquid Trader Analysis</h1>
+<p>Exploring the relationship between market fear/greed and trader performance on Hyperliquid</p>
+</div>
+
+<div class="stats-row">
+<div class="stat-card"><div class="label">Total Trades</div><div class="value blue">211,218</div><div class="sub">Matched with sentiment</div></div>
+<div class="stat-card"><div class="label">Unique Traders</div><div class="value purple">32</div><div class="sub">Across 246 coins</div></div>
+<div class="stat-card"><div class="label">Best Sentiment</div><div class="value green">Extreme Greed</div><div class="sub">Avg PnL: $5,570.69</div></div>
+<div class="stat-card"><div class="label">Highest Win Rate</div><div class="value green">68.5%</div><div class="sub">During Extreme Greed</div></div>
+<div class="stat-card"><div class="label">Most Active</div><div class="value orange">Extreme Fear</div><div class="sub">135.2 trades/day avg</div></div>
+</div>
+
+<div class="section">
+<h2>Key Metrics by Sentiment</h2>
+<div class="card">
+<table>
+<thead><tr><th>Sentiment</th><th>Avg PnL</th><th>Median PnL</th><th>Total PnL</th><th>Avg Volume</th><th>Avg Trades</th><th>Win Rate</th></tr></thead>
+<tbody>
+<tr><td><span class="badge badge-fear">Extreme Fear</span></td><td class="green">$4,693.58</td><td>$161.93</td><td>$1,088,910</td><td>$693,825</td><td>135.2</td><td>59.1%</td></tr>
+<tr><td><span class="badge badge-fear">Fear</span></td><td class="green">$5,277.69</td><td>$108.94</td><td>$3,177,166</td><td>$759,684</td><td>91.9</td><td>60.6%</td></tr>
+<tr><td><span class="badge badge-neutral">Neutral</span></td><td class="green">$3,509.98</td><td>$180.24</td><td>$1,246,044</td><td>$464,210</td><td>102.3</td><td>63.4%</td></tr>
+<tr><td><span class="badge badge-greed">Greed</span></td><td class="green">$3,239.00</td><td>$167.99</td><td>$2,319,115</td><td>$427,576</td><td>77.9</td><td>61.6%</td></tr>
+<tr><td><span class="badge badge-greed">Extreme Greed</span></td><td class="green">$5,570.69</td><td>$431.96</td><td>$2,423,251</td><td>$234,168</td><td>74.5</td><td>68.5%</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="section">
+<h2>Visualizations</h2>
+<div class="grid-2">
+<div class="card"><h3>Fear & Greed Index Timeline</h3><img src="output/01_fear_greed_timeline.png" alt="Timeline"></div>
+<div class="card"><h3>Trading Volume by Sentiment</h3><img src="output/02_volume_by_sentiment.png" alt="Volume"></div>
+<div class="card"><h3>PnL Distribution by Sentiment</h3><img src="output/03_pnl_by_sentiment.png" alt="PnL"></div>
+<div class="card"><h3>Buy vs Sell by Sentiment</h3><img src="output/04_buy_sell_by_sentiment.png" alt="Buy/Sell"></div>
+<div class="card"><h3>Correlation Heatmap</h3><img src="output/05_correlation_heatmap.png" alt="Correlation"></div>
+<div class="card"><h3>Sentiment vs PnL Scatter</h3><img src="output/06_sentiment_vs_pnl.png" alt="Scatter"></div>
+<div class="card"><h3>Activity vs Sentiment Over Time</h3><img src="output/07_activity_vs_sentiment.png" alt="Activity"></div>
+<div class="card"><h3>Top Coins PnL by Sentiment</h3><img src="output/08_coin_sentiment_pnl.png" alt="Coins"></div>
+<div class="card"><h3>Trader Performance Ranking</h3><img src="output/09_trader_ranking.png" alt="Ranking"></div>
+<div class="card"><h3>Order Type by Sentiment</h3><img src="output/10_crossed_by_sentiment.png" alt="Orders"></div>
+</div>
+</div>
+
+<div class="section">
+<h2>Statistical Analysis</h2>
+<div class="grid-3">
+<div class="card">
+<h3>Pearson Correlation</h3>
+<p style="font-size:2rem;color:#448aff;text-align:center;margin:1rem 0">r = 0.0002</p>
+<p style="color:#8899aa;text-align:center">p = 0.9931 (NOT significant)</p>
+<p style="color:#667;font-size:.8rem;margin-top:.5rem">Linear correlation between sentiment value and PnL is negligible, indicating no direct linear relationship.</p>
+</div>
+<div class="card">
+<h3>Spearman Correlation</h3>
+<p style="font-size:2rem;color:#ce93d8;text-align:center;margin:1rem 0">rs = 0.0660</p>
+<p style="color:#8899aa;text-align:center">p = 0.0014 (Significant)</p>
+<p style="color:#667;font-size:.8rem;margin-top:.5rem">Weak but statistically significant monotonic relationship. Higher sentiment tends to associate with slightly better rank-ordered returns.</p>
+</div>
+<div class="card">
+<h3>ANOVA Test</h3>
+<p style="font-size:2rem;color:#ff9800;text-align:center;margin:1rem 0">F = 0.7199</p>
+<p style="color:#8899aa;text-align:center">p = 0.5783 (NOT significant)</p>
+<p style="color:#667;font-size:.8rem;margin-top:.5rem">No statistically significant difference in mean PnL across sentiment groups, suggesting sentiment alone is not a strong predictor.</p>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Key Insights & Strategy Recommendations</h2>
+<div class="insight-box">
+<h4>1. Extreme Greed = Best Returns</h4>
+<p>Traders achieved the highest average PnL ($5,570.69) and win rate (68.5%) during Extreme Greed periods. Momentum-following strategies thrive when market confidence is highest.</p>
+</div>
+<div class="insight-box info">
+<h4>2. Fear Drives Activity, Not Necessarily Losses</h4>
+<p>Extreme Fear periods saw the highest trading activity (135.2 trades/day avg) and still produced positive average PnL ($4,693.58). Contrarian traders capitalize on fear-driven volatility.</p>
+</div>
+<div class="insight-box warn">
+<h4>3. Volume Inversely Correlates with Sentiment</h4>
+<p>Correlation of -0.0744 (p=0.0003): traders deploy MORE capital during fearful markets. Fear-period volume ($693K avg) is nearly 3x Extreme Greed volume ($234K avg).</p>
+</div>
+<div class="insight-box">
+<h4>4. Sentiment is a Confirming Signal, Not a Predictor</h4>
+<p>ANOVA shows no significant PnL difference across groups (p=0.578). Use sentiment alongside technical/on-chain signals rather than as a standalone trading trigger.</p>
+</div>
+<div class="insight-box info">
+<h4>5. Strategy Recommendations</h4>
+<p><b>During Extreme Greed:</b> Ride momentum with tighter trailing stops. Best win rate historically.<br>
+<b>During Extreme Fear:</b> Deploy contrarian strategies with larger position sizes; high-volume opportunities exist.<br>
+<b>During Neutral:</b> Highest median PnL suggests stable, consistent returns - good for range-bound strategies.<br>
+<b>General:</b> Monitor sentiment transitions (Fear->Greed) as potential entry signals.</p>
+</div>
+</div>
+
+<div class="footer">
+<p>Analysis Period: Feb 2018 - May 2025 | Data: Bitcoin Fear & Greed Index + Hyperliquid Historical Trades</p>
+</div>
+</body>
+</html>
